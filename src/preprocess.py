@@ -26,18 +26,52 @@ from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler
 #
 # Décide en regardant le notebook (distribution, sens métier).
 # Tu peux exclure des features (ex. variable sensible évidente) — argumente
-# ce choix dans ton notebook ET ton audit.md.
+# ce choix dans ton notebook ET ton audit.md. TODO
 
 NUMERIC_FEATURES: list[str] = [
-    # ex. "duration_months", "credit_amount", "age", ...
+    "duration_months",
+    "credit_amount",
+    "installment_rate_pct_income",
+    "residence_since_years",
+    "age",
+    "n_existing_credits",
+    "n_people_liable",
 ]
 ORDINAL_FEATURES: dict[str, list[str]] = {
-    # ex. "savings_account": ["< 100 DM", "100-500 DM", "500-1000 DM",
-    #                         ">= 1000 DM", "unknown / no savings"],
-    # Note : l'ordre des modalités encode la sémantique.
+    "checking_account_status": [
+        "no checking account",
+        "< 0 DM",
+        "0 to 200 DM",
+        ">= 200 DM / salary assignments for at least 1 year",
+    ],
+    "savings_account": [
+        "unknown / no savings",
+        "< 100 DM",
+        "100-500 DM",
+        "500-1000 DM",
+        ">= 1000 DM",
+    ],
+    "employment_since": [
+        "unemployed",
+        "< 1 year",
+        "1-4 years",
+        "4-7 years",
+        ">= 7 years",
+    ],
+    "job": [
+        "unemployed / unskilled non-resident",
+        "unskilled resident",
+        "skilled employee / official",
+        "management / self-employed / highly qualified",
+    ],
 }
 CATEGORICAL_FEATURES: list[str] = [
-    # ex. "purpose", "housing", "telephone", ...
+    "credit_history",
+    "purpose",
+    "other_debtors",
+    "property",
+    "other_installment_plans",
+    "housing",
 ]
 TARGET_COLUMN: str = "credit_risk"
 TARGET_MAPPING: dict[str, int] = {"good_credit": 0, "bad_credit": 1}
