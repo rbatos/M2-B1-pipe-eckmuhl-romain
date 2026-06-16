@@ -95,6 +95,22 @@ def load_dataset(path: Path) -> tuple[pd.DataFrame, pd.Series]:
     if y.isna().any():
         unknown = df.loc[y.isna(), TARGET_COLUMN].unique().tolist()
         raise ValueError(f"Cible non mappée : {unknown}")
+    
+    supplement_path = Path("data/german_credit_supplement.csv")
+    if supplement_path.exists():
+        df_supplement = pd.read_csv(supplement_path)
+        if len(df_supplement) != len(df):
+            raise ValueError("Le complément n'a pas le même nombre de lignes que le CSV principal.")
+        df = pd.concat([df, df_supplement], axis=1)
+        ORDINAL_FEATURES["customer_segment"] = [
+            "basic",
+            "plus",
+            "premium",
+            "private",
+        ]  # ← tâche 5 bis : ajoute la feature ici
+        # gérer les manquants pour cette nouvelle feature
+        df["customer_segment"] = df["customer_segment"].fillna("basic")
+        #print("romain: complément german_credit_supplement.csv trouvé → ajout de la feature customer_segment")
     all_features = NUMERIC_FEATURES + list(ORDINAL_FEATURES) + CATEGORICAL_FEATURES
     missing = [c for c in all_features if c not in df.columns]
     if missing:
