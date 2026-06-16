@@ -17,7 +17,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler
 
 # ---------------------------------------------------------------------------
-# TODO 1 — Remplir les 3 listes de features à partir de ton EDA
+# 1 — Remplir les 3 listes de features à partir de ton EDA
 # ---------------------------------------------------------------------------
 # Une feature peut être :
 #   • Numérique continue          → NUMERIC_FEATURES
