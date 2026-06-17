@@ -94,12 +94,28 @@ Cf. [`./ressources/README.md`](./ressources/README.md) pour l'ordre de mobilisat
 5. **Industrialisation** (1 h 15) — `Pipeline` + `ColumnTransformer`, persisté
 5 bis. **Adapter** (20 min) — un complément `customer_segment` arrive :
    intègre-le au pipeline et justifie ton choix d'encodage (geste C3 N2)
-6. **Synthèse** (30 min) — complète `audit.md` (verdict DPO + recommandations)
+6. **Synthèse** (30 min) — complète [`audit.md`](./audit.md) (verdict DPO + recommandations)
 
 > 🔎 **Auto-vérification** : une fois `src/pipeline.joblib` produit (tâches 5 et
 > 5 bis), lance `python contract_test.py` pour valider ton pipeline (lignes
 > préservées, aucun NaN après imputation, déterminisme, nombre de colonnes
 > figé). Renseigne d'abord `expected_n_features` comme indiqué dans le fichier.
+
+### 🔁 Commandes de reproduction
+
+Pour rejouer localement la séquence de contrôle, exécute ces commandes dans l’ordre depuis la racine du repo :
+
+```bash
+python contract_test.py
+python src/preprocess.py
+python contract_test.py
+```
+
+Explication :
+
+1. Le premier `python contract_test.py` vérifie le contrat attendu avant la génération du pipeline. Il sert de point de départ pour voir l’état du projet et confirmer que le test cible bien `src/pipeline.joblib`.
+2. `python src/preprocess.py` construit puis enregistre le pipeline de préparation dans `src/pipeline.joblib` à partir des listes de features et des encodeurs définis dans `src/preprocess.py`.
+3. Le second `python contract_test.py` relance la validation sur le pipeline fraîchement produit pour confirmer que la transformation respecte le contrat attendu.
 
 ### ⭐ Extensions — seulement si le socle est propre
 
